@@ -1,0 +1,346 @@
+   :root{
+      --darkblue:#101828;
+      --blue:#8FB3E2;
+      --first:#F0F5FF;
+      --shadow:0 4px 6px -1px rgba(0,0,0,.1);
+      --header-h:64px;
+    }
+
+    /* Base reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      font-family: "Roboto", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:var(--first);
+      color:var(--darkblue);
+      line-height:1.5;
+    }
+
+   
+    .header{
+      position:fixed; inset:0 0 auto 0; height:var(--header-h);
+      background:var(--first);
+      display:flex; align-items:center; gap:12px; justify-content:space-between;
+      padding:0 .9rem 0 1rem;
+      box-shadow:var(--shadow);
+      z-index:1000;
+    }
+    .brand-logo{
+      display:flex;
+       align-items:center; 
+       text-decoration:none
+      }
+    .brand-logo .logo img{
+      height:40px; 
+      width:auto; 
+      display:block
+    }
+
+    .menu-toggle{ 
+      display:none;
+       width:32px; 
+       height:24px;
+        padding:0; 
+        border:0; 
+        background:transparent; 
+        cursor:pointer; 
+        z-index:1100; 
+      }
+    .menu-toggle span{ 
+      display:block;
+       height:3px; 
+       width:100%; 
+       background:var(--darkblue);
+        border-radius:2px; 
+        transition:transform .3s ease, opacity .3s ease; 
+      }
+    .menu-toggle span + span{ 
+      margin-top:6px;
+     }
+    /* Turn into X when open */
+    .menu-toggle.open span:nth-child(1){ 
+      transform:translateY(9px) rotate(45deg); 
+    }
+    .menu-toggle.open span:nth-child(2){
+       opacity:0;
+       }
+    .menu-toggle.open span:nth-child(3){
+       transform:translateY(-9px) rotate(-45deg); 
+      }
+
+    /* Desktop navbar */
+    .navbar{ 
+      position:relative; 
+    }
+    .navbar ul{ 
+      list-style:none; 
+      display:flex; 
+      gap:1.2rem; 
+      align-items:center; 
+    }
+    .navbar a{ 
+      text-decoration:none; 
+      color:var(--darkblue); 
+      padding:.5rem .8rem; 
+      border-radius:8px; 
+      transition:background .2s ease,color .2s ease; 
+    }
+    .navbar a:hover, .navbar a.active{ 
+      color:#2b6cb0; 
+      background:#e7f0ff; 
+    }
+
+    /* Main spacing so content isn't hidden behind fixed header */
+    main{ 
+      padding-top:calc(var(--header-h) + 16px); 
+    }
+
+    /* ===== Hero ===== */
+    .hero-container{ 
+      display:flex; 
+      flex-direction:column; 
+      align-items:center; 
+      padding:2rem 1rem; 
+    }
+    .hero{ 
+      text-align:center; 
+      max-width:800px; 
+      animation:fadeUp 1s ease forwards; 
+    }
+    .hero h1{ 
+      font-size:2.4rem; 
+    }
+    .hero p{ 
+      margin-top:1rem; 
+      font-size:1.1rem; 
+      color:#555;
+     }
+    .hero .cta{
+       margin-top:1.25rem; 
+       padding:.8rem 1.4rem; 
+       background:var(--blue); 
+       color:#fff; border:0; 
+       border-radius:10px; 
+       font-size:1rem; 
+       box-shadow:var(--shadow); 
+       cursor:pointer; 
+      }
+    .hero .cta:hover{ 
+      filter:brightness(.95); 
+      transform:translateY(-2px); 
+    }
+
+    /* ===== Terminal Card (kept from your design) ===== */
+    .terminal-container{ 
+      display:flex;
+       justify-content:center; 
+       width:100%; 
+       margin-top:1rem; 
+       animation:fadeUp 1s ease .3s forwards; 
+       opacity:0; 
+      }
+    .card{ 
+      padding:.75rem; 
+      overflow:hidden; 
+      border:.25px solid #c5c5c5; 
+      border-radius:20px; 
+      background-color:#6592c2; 
+      backdrop-filter:blur(800px); 
+      box-shadow:0 0 40px 15px #94bfed; 
+      min-width:320px; 
+    }
+    .wrap{ 
+      display:flex; 
+      flex-direction:column; 
+      gap:1rem; 
+      position:relative; 
+      z-index:10; 
+      border:.5px solid #525252; 
+      border-radius:10px; 
+      overflow:hidden; 
+    }
+    .terminal{ 
+      display:flex; 
+      flex-direction:column; 
+      font-family: "Roboto Mono", ui-monospace,  "Liberation Mono","Courier New"; 
+    }
+    .head{ 
+      display:flex; 
+      align-items:center; 
+      justify-content:space-between; 
+      min-height:40px; 
+      padding-inline:12px; 
+      background:#202425; 
+      color:#8e8e8e; 
+    }
+    .title{ 
+      display:flex; 
+      align-items:center; 
+      gap:8px; 
+      height:2.5rem; 
+      font-weight:600; 
+      white-space:nowrap; 
+      overflow:hidden; 
+      text-overflow:ellipsis; 
+    }
+    .body.term{ 
+      position:relative; 
+      padding:1rem; 
+      color:#fff; 
+      background:#000; 
+      white-space:nowrap; 
+      overflow-x:auto; 
+    }
+    .pre{ 
+      display:flex; 
+      align-items:center; 
+      font-size:16px; 
+    }
+    .pre code:nth-child(1){
+       color:#575757
+       }
+    .pre code:nth-child(2){ 
+      color:#e34ba9 
+    }
+    .cmd{ 
+      height:19px; 
+      display:flex; 
+      align-items:center
+     }
+    .cmd::before{ 
+      content:attr(data-cmd); 
+      white-space:nowrap; 
+      overflow:hidden; 
+      animation:inputs 8s steps(22) infinite; 
+    }
+    .cmd::after{ 
+      content:"_";
+       border-right:.15em solid #e34ba9; 
+       animation:cursor .5s step-end infinite alternate, blinking .4s infinite; 
+      }
+
+    /* ===== Social ===== */
+    .social-media{
+       padding:24px 16px; 
+       margin-top:40px; 
+       text-align:left; 
+      }
+    .social-media h2{
+       color:#3178c6; 
+       margin-bottom:16px; 
+       font-size:1.1rem }
+    .social-icons{ 
+      display:flex; 
+      align-items:center; 
+      gap:16px; 
+    }
+    .social-icons a{ 
+      display:inline-block; 
+      transition:transform .2s ease 
+    }
+    .social-icons a:hover{ 
+      transform:translateY(-4px) scale(1.05) 
+    }
+    .social-icons img{ 
+      width:44px; 
+      height:44px; 
+      object-fit:contain; 
+      filter:drop-shadow(0 4px 6px rgba(0,0,0,.1)); 
+    }
+
+    /* ===== Side Image ===== */
+    .img{ 
+      margin:40px auto 24px; 
+      max-width:520px; 
+      animation:fadeUp 1s ease .2s forwards; 
+      opacity:0; 
+    }
+    .img img{ 
+      width:100%; 
+      height:auto; 
+      display:block 
+    }
+
+    /* ===== Animations ===== */
+    @keyframes blinking{20%,80%{transform:scaleY(1)} 50%{transform:scaleY(0)}}
+    @keyframes cursor{50%{border-right-color:transparent}}
+    @keyframes inputs{0%,100%{width:0} 10%,90%{width:58px} 30%,70%{width:215px; max-width:max-content}}
+    @keyframes fadeUp{ from{opacity:0; transform:translateY(24px)} to{opacity:1; transform:translateY(0)} }
+
+    /* ===== Responsive ===== */
+    @media (min-width: 992px){
+      /* Float image to the right on large screens */
+      .img{ 
+        float:right; 
+        margin:40px 24px 24px; 
+        max-width:520px 
+      }
+      .social-media{ 
+        padding:24px; 
+      }
+    }
+
+    /* <= 900px: activate hamburger and collapsible nav */
+    @media (
+      max-width: 900px){
+      .menu-toggle{ 
+        display:flex; 
+        flex-direction:column; 
+      }
+
+      /* Collapsible nav */
+      .navbar{ 
+        position:absolute; 
+        left:0; 
+        top:var(--header-h); 
+        width:100%; 
+        background:#fff; 
+        border-radius:0 0 12px 12px; 
+        box-shadow:var(--shadow); 
+        overflow:hidden;
+         max-height:0; 
+         transition:max-height .35s ease; 
+         z-index:999; 
+        }
+      .navbar.show{ max-height:60vh; }
+      .navbar ul{ 
+        flex-direction:column; 
+        gap:0; 
+        padding:.4rem 0; 
+      }
+      .navbar li{ 
+        width:100%; 
+        text-align:center; 
+      }
+      .navbar a{ 
+        display:block; 
+        width:100%; 
+        padding:.9rem; 
+        border-bottom:1px solid #eee; 
+      }
+
+      /* Make room under fixed header */
+      main{ 
+        padding-top:calc(var(--header-h) + 8px);
+       }
+
+      /* Image and social: center & tighten */
+      .img{ 
+        float:none; 
+        margin:24px auto; 
+        max-width:92%; 
+      }
+      .social-media{ 
+        padding:16px; 
+        text-align:center 
+      }
+      .social-icons{ 
+        justify-content:center }
+    }
+
+    /* Very small phones */
+    @media (max-width:480px){
+      .hero h1{ font-size:1.6rem }
+      .hero p{ font-size:.95rem }
+      .social-icons img{ width:36px; height:36px }
+    }

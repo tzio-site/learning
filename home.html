@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Micro Self Learning</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Roboto+Mono&display=swap" rel="stylesheet">
+
+   <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <header class="header">
+    <a href="#" class="brand-logo" aria-label="Home">
+      <div class="logo"><img src="LOGO.png" alt="My Website Logo"></div>
+    </a>
+
+    <!-- Hamburger (always works, no icon libraries needed) -->
+    <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="primary-nav" class="navbar" aria-label="Primary">
+      <ul>
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="choose.html">Courses</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="library.html">Resources</a></li>
+        <li><a href="stream.html">Stream</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero-container">
+      <section class="hero" id="home">
+        <h1>Welcome to Micro Self Learning</h1>
+        <p>Learn a lot of things in TZIO — whether you’re starting from zero or building on what you know, Self Learn is here to guide you every step of the way.</p>
+        <a href="choose.html"><button class="cta">Get Started</button></a>
+      </section>
+
+      <div class="terminal-container">
+        <div class="card">
+          <div class="wrap">
+            <div class="terminal">
+              <hgroup class="head">
+                <p class="title">Terminal</p>
+              </hgroup>
+              <div class="body term">
+                <pre class="pre">
+                  <code>-&nbsp;</code>
+                  <code>npx&nbsp;</code>
+                  <code data-cmd="learn in a fun way " class="cmd"></code>
+                </pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="social-media">
+        <h2>Our Social media</h2>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/profile.php?id=61566815076671" target="_blank" rel="noopener"><img src="communication.png" alt="Facebook"></a>
+          <a href="https://www.linkedin.com/in/techzone-club-4b5ab6361/" target="_blank" rel="noopener"><img src="message.png" alt="LinkedIn"></a>
+          <a href="https://www.instagram.com/techzone._.club/" target="_blank" rel="noopener"><img src="instagram (1).png" alt="Instagram"></a>
+        </div>
+      </section>
+    </div>
+
+    
+  </main>
+
+  <script>
+    (function(){
+      const btn = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('.navbar');
+
+      function toggleMenu(){
+        const open = nav.classList.toggle('show');
+        btn.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+
+      btn.addEventListener('click', toggleMenu);
+
+      // Close menu when a link is clicked (better UX)
+      nav.addEventListener('click', (e)=>{
+        if(e.target.tagName === 'A'){
+          nav.classList.remove('show');
+          btn.classList.remove('open');
+          btn.setAttribute('aria-expanded','false');
+        }
+      });
+
+      // On resize to desktop, ensure menu is visible as horizontal list
+      const mq = window.matchMedia('(min-width: 901px)');
+      mq.addEventListener('change', (ev)=>{
+        if(ev.matches){
+          nav.classList.remove('show');
+          btn.classList.remove('open');
+          btn.setAttribute('aria-expanded','false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
